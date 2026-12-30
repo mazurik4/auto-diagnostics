@@ -340,7 +340,7 @@ def main():
     if args.json:
         posts = json.loads(Path(args.json).read_text(encoding="utf-8"))
     else:
-        posts = json.loads(fetch(API_URL + "/api/news/archive"))
+        posts = json.loads(fetch(API_URL + "/api/news/archive?fresh=1", timeout=180))
     if not posts:
         # порожня відповідь — швидше збій, ніж «усе видалили»; сайт не чіпаємо
         raise SystemExit("Бекенд не повернув жодного поста — нічого не змінюю.")
